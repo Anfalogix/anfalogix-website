@@ -296,4 +296,30 @@ $('#ok').onclick=e=>{if(e.target.id=='yes'){$('#run').className='';$('#run').ins
 const mail=()=>{const k=$('#brief [name=k]:checked').value,w=$('#brief [name=w]:checked').value;$('#send').href='mailto:anfalogix@gmail.com?subject='+encodeURIComponent('New project: '+k)+'&body='+encodeURIComponent(`Hello Anfalogix,\n\nI would like to talk about ${k}. Right now I have ${w}.\n\nWhat it should do:\nWho it is for:\nWhen I need it:\n`)};$('#brief').onchange=mail;$('#brief').onsubmit=e=>e.preventDefault();mail();
 $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('anfalogix@gmail.com');b.textContent='Copied'}catch(x){b.textContent='Select the address to copy'}setTimeout(()=>b.textContent='Copy address',1800)};
 }
-</script></body></html>
+</script><script>
+/* Auto slow scroll: starts a moment after load, stops for good on any user input. */
+(()=>{
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||location.hash)return;
+  const SPEED=innerWidth<700?28:38; // pixels per second
+  let on=false,last=0,pos=0,raf=0;
+  const de=document.documentElement;
+  const stop=()=>{if(!on&&!raf)return;on=false;cancelAnimationFrame(raf);raf=0;de.style.scrollBehavior='';
+    ['wheel','touchstart','pointerdown','keydown'].forEach(e=>removeEventListener(e,stop,true))};
+  const step=t=>{
+    if(!on)return;
+    const dt=last?Math.min(.05,(t-last)/1000):0;last=t;
+    pos+=SPEED*dt;
+    const max=de.scrollHeight-innerHeight;
+    if(pos>=max){scrollTo(0,max);stop();return}
+    scrollTo(0,pos);
+    raf=requestAnimationFrame(step);
+  };
+  ['wheel','touchstart','pointerdown','keydown'].forEach(e=>addEventListener(e,stop,{capture:true,passive:true}));
+  addEventListener('load',()=>setTimeout(()=>{
+    if(scrollY>40)return stop();       // visitor already moved
+    de.style.scrollBehavior='auto';    // stop CSS smooth scroll fighting the frames
+    pos=scrollY;on=true;raf=requestAnimationFrame(step);
+  },2500));
+})();
+</script>
+</body></html>
