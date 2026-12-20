@@ -48,6 +48,7 @@ main section{min-height:100vh;min-height:100svh;padding:96px max(6vw,18px);displ
 </style>
 <div id="mq" aria-hidden="true"><div><span>Mobile apps</span><span>AI agents</span><span>Games</span><span>Web apps</span><span>AI chatbots</span><span>Online stores</span><span>Automation</span><span>Dashboards</span><span>UI and UX design</span><span>Cloud and DevOps</span><span>Project rescue</span><span>Mobile apps</span><span>AI agents</span><span>Games</span><span>Web apps</span><span>AI chatbots</span><span>Online stores</span><span>Automation</span><span>Dashboards</span><span>UI and UX design</span><span>Cloud and DevOps</span><span>Project rescue</span></div></div>
 <div id="bn" role="img" aria-label="Arrow Tales banner: floating sky islands with a castle and a waterfall"><div class="bs"><div class="st" id="bnst"></div></div><div class="bt"><p class="kk"><img src="img/arrow_tales_icon.webp" alt="" width="44" height="44">Our first game · Coming soon to Google Play</p><h2 class="bh">ARROW<br>TALES</h2><p>Clear the arrows. Wake the picture. 300 levels, each one hiding a world that comes alive.</p><div class="bb"><a class="btn go" href="#play">Play a level now</a><a class="btn" href="#art">See the pictures</a></div></div></div>
+<section id="tr" aria-label="Arrow Tales trailer"><div class="tt"><p class="kk">Watch the trailer</p><h2>See a picture come alive</h2><p>Tap the arrows away, uncover the scene and watch it start to move. Fifty-six living pictures, three difficulties and 300 puzzles, all in under a minute.</p><ul class="tl"><li>Arrows slide off only when their path is clear</li><li>Locks, keys and bombs keep every board fresh</li><li>Big scenes come in four parts</li></ul></div><div class="tv"><video id="trv" muted loop playsinline preload="none" poster="video/arrow_tales_trailer.jpg" aria-label="Arrow Tales gameplay trailer"><source src="video/arrow_tales_trailer.mp4" type="video/mp4"></video><button type="button" id="trs" class="trb" aria-pressed="false" aria-label="Turn sound on">🔇 Sound off</button><button type="button" id="trp" class="trp" aria-label="Play trailer" hidden>▶</button></div></section>
 <section data-s id="games" class="r"><div class="in"><div class="gt"><img src="img/arrow_tales_icon.webp" alt="Arrow Tales app icon" width="72" height="72"><div><b>Arrow Tales: Arrow Puzzle Game</b><span>Coming soon to Google Play</span></div></div><h2>Games you can finish in a tea break</h2>
 <p>Our first title, Arrow Tales: Arrow Puzzle Game, is in development for Google Play: 300 levels, from a gentle start to properly hard. Clear the arrows, uncover the picture, then watch it come alive.</p>
 <div id="play"><div id="bd"></div><div><h3>Try a small level</h3><p id="say" aria-live="polite">Tap an arrow that has a clear way out.</p><button class="btn" id="re">Start over</button></div></div></div></section>
@@ -132,6 +133,21 @@ main section:not(#top):not(#art)>.in{border:1px solid transparent!important;back
 #bn .bb{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}#bn .bb .btn{margin:0}#bn .bb .btn:not(.go){background:#ffffff14;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-color:#ffffff40}
 @media(max-width:860px){#bn{aspect-ratio:auto;min-height:700px;border-radius:26px;display:flex;align-items:flex-end}#bn .bt{height:auto!important}#bn .st{top:0;translate:-50% 0;scale:1}#bn .bs::after{background:linear-gradient(0deg,#050508 8%,#050508d0 45%,#05050800 72%)}#bn .bt{justify-content:flex-end;padding:22px}}
 </style>
+<style>
+#tr{position:relative;width:min(1240px,calc(100% - 2*max(5vw,18px)));margin:clamp(30px,6vh,70px) auto;display:grid;grid-template-columns:1fr auto;gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(24px,4vw,56px);border-radius:34px;border:1px solid transparent;background:linear-gradient(160deg,#12131fcc,#07070dee) padding-box,linear-gradient(135deg,#4f8cff99,#c64dff40 30%,#ffffff0d 55%,#2ee6b055) border-box;box-shadow:0 30px 80px #0008;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+#tr .kk{margin:0;font-weight:600;font-size:14px;letter-spacing:.12em;text-transform:uppercase;background:var(--iris,linear-gradient(90deg,#4f8cff,#c64dff));-webkit-background-clip:text;background-clip:text;color:transparent}
+#tr h2{margin:12px 0 14px;max-width:16ch}
+#tr .tt>p:not(.kk){color:var(--dim);max-width:44ch;line-height:1.6;margin:0}
+#tr .tl{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:10px}
+#tr .tl li{position:relative;padding-left:30px;color:#e3e5f5}
+#tr .tl li::before{content:"";position:absolute;left:0;top:.35em;width:16px;height:16px;border-radius:6px;background:var(--iris,linear-gradient(135deg,#4f8cff,#c64dff))}
+#tr .tv{position:relative;width:min(320px,72vw,calc((100svh - 190px)*9/16));aspect-ratio:9/16;border-radius:28px;overflow:hidden;box-shadow:0 30px 90px #000c,0 0 0 1px #ffffff26,0 0 60px #4f8cff33;background:#0d0e16}
+#tr video{width:100%;height:100%;object-fit:cover;display:block}
+#tr .trb{position:absolute;right:12px;bottom:12px;border:1px solid #ffffff40;background:#050508b3;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;font:600 13px/1 "Poppins",system-ui,sans-serif;padding:10px 14px;border-radius:999px;cursor:pointer}
+#tr .trb:hover,#tr .trb:focus-visible{border-color:#fff}
+#tr .trp{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:var(--iris,linear-gradient(135deg,#4f8cff,#c64dff));color:#fff;font-size:28px;cursor:pointer;box-shadow:0 10px 40px #0009}
+@media(max-width:860px){#tr{grid-template-columns:1fr;justify-items:center;text-align:left;padding:22px}#tr .tt{width:100%}}
+</style>
 <footer><span>© 2026 Anfalogix</span><nav class="fl" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="support.html">Support</a></nav></footer>
 <script>
 {
@@ -207,7 +223,7 @@ if(gl){
  // scroll position measured in sections: 0 = first centred, 1 = second centred
  const where=()=>{const mid=innerHeight/2;let p=0;for(let i=0;i<secs.length-1;i++){const a=secs[i].getBoundingClientRect(),b=secs[i+1].getBoundingClientRect(),w=innerWidth>860,x=a.top+(w?a.height/2:mid),y=b.top+(w?b.height/2:mid);if(i==0&&x>=mid)return 0;if(x<=mid+1&&y>mid+1)return i+(mid-x)/(y-x);p=i+1}return p};
  addEventListener('pointermove',e=>{tx=e.clientX/innerWidth*2-1;ty=1-e.clientY/innerHeight*2;if(mx>5){mx=tx;my=ty}});document.addEventListener('pointerleave',()=>{tx=ty=mx=my=9});
- const aqs=[$('#tiles'),$('#bn')],hush=()=>{let q=0;for(const a of aqs){const b=a.getBoundingClientRect(),v=Math.min(innerHeight,b.bottom)-Math.max(0,b.top);q=Math.max(q,Math.min(1,Math.max(0,v/(innerHeight*.45))))}return 1-.92*q*q*(3-2*q)};
+ const aqs=[$('#tiles'),$('#bn'),$('#tr')],hush=()=>{let q=0;for(const a of aqs){const b=a.getBoundingClientRect(),v=Math.min(innerHeight,b.bottom)-Math.max(0,b.top);q=Math.max(q,Math.min(1,Math.max(0,v/(innerHeight*.45))))}return 1-.92*q*q*(3-2*q)};
  const ins=secs.map(s=>s.firstElementChild),shade=k=>{const y=ins[k].getBoundingClientRect().top/innerHeight;return .16+.84*Math.max(0,Math.min(1,(y-.22)/.26))};
  $('#rail').innerHTML=secs.map(s=>`<a href="#${s.id}" aria-label="Go to ${s.id=='top'?'start':s.id}"></a>`).join('');const links=[...document.querySelectorAll('nav a,#rail a')];let on=-1;
  const draw=()=>{const pn=performance.now(),now=(pn-t0)/1000,t=calm?0:now,go=where();cur+=(go-cur)*(calm?1:.12);let i=Math.min(Math.floor(cur),secs.length-2),f=cur-i,m=Math.max(0,Math.min(1,(f-.22)/.56)),A=order[i],Z=order[i+1],hm=m;
@@ -320,6 +336,17 @@ $('#copy').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboa
     de.style.scrollBehavior='auto';    // stop CSS smooth scroll fighting the frames
     pos=scrollY;on=true;raf=requestAnimationFrame(step);
   },2500));
+})();
+</script>
+<script>
+/* Trailer: plays muted while on screen, sound on tap. */
+(()=>{const v=document.getElementById('trv'),sb=document.getElementById('trs'),pb=document.getElementById('trp');if(!v)return;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let want=!calm;
+const go=()=>{v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{pb.hidden=false})};
+if(calm)pb.hidden=false;
+pb.onclick=()=>{want=true;pb.hidden=true;go()};
+sb.onclick=()=>{v.muted=!v.muted;sb.textContent=v.muted?'🔇 Sound off':'🔊 Sound on';sb.setAttribute('aria-pressed',String(!v.muted));sb.setAttribute('aria-label',v.muted?'Turn sound on':'Turn sound off');if(!v.muted){want=true;pb.hidden=true;go()}};
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.35){if(want)go()}else if(!v.paused)v.pause()}),{threshold:[0,.35,.6]}).observe(v);
 })();
 </script>
 </body></html>
